@@ -1,4 +1,6 @@
 # SchemaSnap — SQL DDL, Prisma & DBML to Word (.docx) & Excel (.xlsx) Data Dictionary
+[All 5 Pro Tools Bundle ($24.90)](https://www.creem.io/product/prod_7CgK5zqZ88SZP57m7xjuJk) · [Creem Storefront](https://www.creem.io/stores/chat2office) · [Offline Suite](https://lang-d.github.io/agentpulse-suite/) · [MCP Server](https://github.com/lang-d/agentpulse-office-mcp)
+
 
 Convert MySQL, PostgreSQL, SQLite `CREATE TABLE` DDL, Prisma `schema.prisma`, and DBML straight into:
 1. **Editable Word Database Design Specification (`.docx`)** (table overview, columns, PK/FK/UK keys, defaults, comments & Mermaid `erDiagram`)
