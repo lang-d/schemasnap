@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SQL DDL 一键导出 4 工作表 Excel 数据字典 (.xlsx) — 免费本地 | SchemaSnap</title>
+  <meta name="description" content="免安装 Navicat 或插件！纯前端将 CREATE TABLE SQL、Prisma 与 DBML 导出为 Tables/Columns/Indexes/ForeignKeys 四表 Excel 数据字典，前导零不丢失。" />
+  <link rel="canonical" href="https://lang-d.github.io/schemasnap/ddl-to-excel-zh.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://lang-d.github.io/schemasnap/ddl-to-excel-zh.html" />
+  <meta property="og:title" content="SchemaSnap — SQL DDL / Prisma / DBML to Word &amp; Excel Data Dictionary" />
+  <meta property="og:description" content="100% local client-side generator for editable Word database specs (.docx), 4-sheet Excel data dictionaries (.xlsx), and Mermaid ER diagrams. Zero uploads." />
+  <meta property="og:image" content="https://lang-d.github.io/schemasnap/assets/screenshot_01_hero_1280x800.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://lang-d.github.io/schemasnap/assets/screenshot_01_hero_1280x800.png" />
+  <link rel="icon" type="image/png" href="assets/icon128.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "SchemaSnap",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux, VS Code",
+    "url": "https://lang-d.github.io/schemasnap/",
+    "description": "Convert MySQL, PostgreSQL, SQLite DDL, Prisma schema, and DBML into editable Word database design docs (.docx), 4-sheet Excel data dictionaries (.xlsx), and Mermaid ER diagrams locally.",
+    "offers": { "@type": "Offer", "price": "24.90", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root { --bg:#064e3b; --accent:#0d9488; --amber:#f59e0b; --ink:#0f172a; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:"Segoe UI",system-ui,sans-serif; background:#f8fafc; color:var(--ink); line-height:1.5; }
+    header { background:linear-gradient(135deg,#022c22,#0f766e); color:#fff; padding:26px 20px 36px; }
+    .wrap { max-width:1120px; margin:0 auto; }
+    .topbar { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:20px; }
+    .brand { display:flex; align-items:center; gap:10px; color:#fff; text-decoration:none; font-weight:800; font-size:20px; }
+    .brand img { width:38px; height:38px; border-radius:9px; }
+    nav a { color:#99f6e4; text-decoration:none; font-weight:600; font-size:13px; margin-left:14px; }
+    h1 { font-size:clamp(25px,4vw,38px); margin:0 0 10px; line-height:1.15; }
+    .lead { color:#ccfbf1; max-width:800px; margin:0 0 16px; font-size:15.5px; }
+    .playground { background:#fff; color:#0f172a; border-radius:18px; padding:20px; box-shadow:0 24px 60px rgba(0,0,0,0.32); }
+    .pg-head { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px; }
+    .quota-pill { background:#f0fdfa; color:#115e59; border:1px solid #99f6e4; padding:4px 10px; border-radius:99px; font-size:12px; font-weight:700; }
+    .quota-pill.pro { background:#fef3c7; color:#92400e; border-color:#fcd34d; }
+    .pg-grid { display:grid; grid-template-columns:1.15fr 0.85fr; gap:16px; }
+    @media (max-width:860px) { .pg-grid { grid-template-columns:1fr; } }
+    .toolbar { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; align-items:center; }
+    .tab-btn { background:#f1f5f9; border:1px solid #cbd5e1; color:#0f172a; border-radius:7px; padding:5px 10px; font-size:12px; font-weight:700; cursor:pointer; }
+    .tab-btn.active { background:#0f766e; color:#fff; border-color:#0f766e; }
+    textarea { width:100%; height:290px; border:1px solid #cbd5e1; border-radius:10px; padding:11px; font-family:"Cascadia Code",Consolas,monospace; font-size:12px; resize:vertical; background:#f8fafc; }
+    .tbl-box { border:1px solid #cbd5e1; border-radius:10px; padding:10px; background:#f8fafc; max-height:290px; overflow-y:auto; display:flex; flex-direction:column; gap:8px; }
+    .tbl-card { background:#fff; border:1px solid #e2e8f0; border-radius:9px; padding:8px 10px; }
+    .tbl-head { display:flex; justify-content:space-between; align-items:center; }
+    .tbl-head code { font-weight:800; color:#0f766e; font-size:13px; }
+    .cnt-badge { font-size:11px; font-weight:700; background:#ccfbf1; color:#115e59; border-radius:99px; padding:1px 8px; }
+    .tbl-cmt { font-size:12px; color:#475569; margin-top:2px; }
+    .tbl-cols { font-size:11.5px; color:#334155; margin-top:4px; line-height:1.4; }
+    .actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; align-items:center; }
+    .btn { display:inline-block; padding:10px 14px; border-radius:9px; font-weight:700; font-size:13px; text-decoration:none; border:none; cursor:pointer; }
+    .btn-p { background:#0f766e; color:#fff; } .btn-s { background:#0284c7; color:#fff; } .btn-a { background:#f59e0b; color:#0f172a; } .btn-o { background:#fff; color:#0f172a; border:1.5px solid #cbd5e1; }
+    details.unlock { margin-top:12px; border-top:1px dashed #cbd5e1; padding-top:10px; font-size:13px; }
+    details.unlock summary { cursor:pointer; font-weight:700; color:#0f766e; }
+    .u-row { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; align-items:center; }
+    .u-row input { flex:1; min-width:220px; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; }
+    .toast { position:fixed; bottom:20px; right:20px; background:#022c22; color:#fff; padding:12px 16px; border-radius:10px; font-size:13px; font-weight:600; z-index:99; }
+    .toast.err { background:#991b1b; }
+    section { padding:44px 20px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px; }
+    .card { background:#fff; border:1px solid #e2e8f0; border-radius:14px; padding:20px; }
+    footer { background:#022c22; color:#99f6e4; padding:28px 20px; font-size:13px; }
+    footer a { color:#fff; margin-right:16px; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="topbar">
+        <a class="brand" href="./"><img src="assets/icon128.png" alt="SchemaSnap icon" />SchemaSnap</a>
+        <nav>
+          <a href="https://lang-d.github.io/specsnap/">SpecSnap (OpenAPI)</a>
+          <a href="https://slidesnap.doushahelp.win/">SlideSnap (.pptx)</a>
+          <a href="https://tablesnap.doushahelp.win/">TableSnap (.xlsx)</a>
+          <a href="https://chat2office.doushahelp.win/">Chat2Office (.docx)</a>
+        </nav>
+      </div>
+      <h1>SQL DDL / Prisma 一键导出 4 表 Excel 数据字典 (.xlsx)</h1>
+      <p class="lead">Stop hand-formatting database tables for client sign-off, audits, or thesis deliverables. Paste MySQL, PostgreSQL, SQLite DDL, Prisma schema, or DBML to generate a Word Database Design Spec, 4-sheet Excel Data Dictionary, and Mermaid ER diagram — 100% locally with zero uploads.</p>
+
+      <div class="playground">
+        <div class="pg-head">
+          <strong>Instant Local Schema Converter <span style="color:#64748b;font-size:12px;font-weight:600;">· 100% Client-Side</span></strong>
+          <span id="quotaBadge" class="quota-pill">Free today: 2/2 exports</span>
+        </div>
+        <div class="pg-grid">
+          <div>
+            <div class="toolbar">
+              <button type="button" class="tab-btn active" data-sample="mysql">MySQL DDL</button>
+              <button type="button" class="tab-btn" data-sample="postgres">PostgreSQL</button>
+              <button type="button" class="tab-btn" data-sample="prisma">Prisma</button>
+              <button type="button" class="tab-btn" data-sample="dbml">DBML</button>
+              <label class="tab-btn" style="margin-left:auto;">Open File <input type="file" id="fileInput" accept=".sql,.prisma,.dbml,.txt" hidden /></label>
+            </div>
+            <textarea id="schemaInput" spellcheck="false" aria-label="Database schema input"></textarea>
+          </div>
+          <div>
+            <div class="toolbar" style="justify-content:space-between;">
+              <span id="schemaMeta" style="font-size:12px;font-weight:700;color:#0f766e;"></span>
+              <select id="tplSelect" style="padding:4px 8px;border-radius:6px;border:1px solid #cbd5e1;font-size:12px;">
+                <option value="academic">Word: Academic (Free)</option>
+                <option value="executive">Word: Executive (Pro)</option>
+                <option value="compact">Word: Compact (Pro)</option>
+              </select>
+            </div>
+            <div id="tableList" class="tbl-box"></div>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="button" id="btnDocx" class="btn btn-p">Download Word Data Dictionary (.docx)</button>
+          <button type="button" id="btnXlsx" class="btn btn-s">Download 4-Sheet Excel (.xlsx)</button>
+          <button type="button" id="btnMd" class="btn btn-o">Markdown + ER (.md)</button>
+          <button type="button" id="btnEr" class="btn btn-o">Copy Mermaid ER</button>
+          <a id="buyBtn" class="btn btn-a" href="https://www.creem.io/product/prod_7CgK5zqZ88SZP57m7xjuJk" target="_blank" rel="noopener">Unlock All 5 Pro Tools — $24.90</a>
+        </div>
+        <details id="unlockDetails" class="unlock">
+          <summary>Already have an AgentPulse All-Access Pro Key? Activate here</summary>
+          <div class="u-row">
+            <input id="licenseInput" type="text" placeholder="Paste your Creem.io license key…" autocomplete="off" />
+            <button type="button" id="activateBtn" class="tab-btn" style="background:#022c22;color:#fff;padding:8px 14px;">Activate</button>
+            <span id="licenseStatus" style="font-size:12px;color:#475569;"></span>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <div class="wrap">
+      <h2>Built for DBAs, Backend Teams, Agencies &amp; Security Audits</h2>
+      <div class="grid">
+        <div class="card"><h3>Word Design Specs (.docx)</h3><p>Table overview, PK/FK/UK badges, types, nullability, defaults, comments &amp; Mermaid ER diagram ready for client sign-off.</p></div>
+        <div class="card"><h3>4-Sheet Excel Dictionaries (.xlsx)</h3><p>Generates <code>Tables</code>, <code>Columns</code>, <code>Indexes</code> &amp; <code>ForeignKeys</code> sheets with frozen headers and leading-zero safe strings (<code>004819</code>).</p></div>
+        <div class="card"><h3>One Key Unlocks 5 Tools</h3><p>Grab the <strong>$24.90 All-Access Pro Suite</strong> to unlock SchemaSnap, SpecSnap, SlideSnap, TableSnap &amp; Chat2Office forever.</p></div>
+        <div class="card"><h3>100% Private Local Parsing</h3><p>Production SQL schemas &amp; table structures never leave your browser — zero servers, zero accounts, zero telemetry.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:#f8fafc;border-top:1px solid #e2e8f0;padding:34px 20px;"><div class="wrap"><h2 style="font-size:19px;margin:0 0 12px;">Related Database Doc Converters</h2><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 18px;list-style:none;padding:0;margin:0;font-size:13.5px;"><li><a href="./" style="color:#0f766e;font-weight:700;text-decoration:none;">SchemaSnap Home</a></li><li><a href="sql-to-word-data-dictionary.html" style="color:#0f766e;font-weight:600;text-decoration:none;">SQL DDL to Word (.docx) Data Dictionary Generator</a></li><li><a href="prisma-to-word-doc.html" style="color:#0f766e;font-weight:600;text-decoration:none;">Prisma schema.prisma to Word &amp; Excel Data Dictionary</a></li><li><a href="mysql-data-dictionary-zh.html" style="color:#0f766e;font-weight:600;text-decoration:none;">MySQL / PostgreSQL 建表 SQL 转 Word 数据库设计说明书</a></li><li><a href="ddl-to-excel-zh.html" style="color:#0f766e;font-weight:600;text-decoration:none;">SQL DDL 一键导出 4 表 Excel 数据字典 (.xlsx)</a></li></ul></div></section>
+  <footer>
+    <div class="wrap">
+      <p><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refund.html">Refund Policy</a><a href="https://lang-d.github.io/agentpulse-suite/" target="_blank" rel="noopener">Portable Offline Suite</a><a href="https://github.com/lang-d/agentpulse-office-mcp" target="_blank" rel="noopener">MCP Server</a><a href="https://github.com/lang-d/schemasnap/issues" target="_blank" rel="noopener">Issues / Support</a></p>
+      <p>&copy; 2026 SchemaSnap · AgentPulse Studio · Local-first developer tools.</p>
+    </div>
+  </footer>
+  <div id="appToast" class="toast" hidden></div>
+  <script type="module" src="app/web_app.js"></script>
+</body>
+</html>
