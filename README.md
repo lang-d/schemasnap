@@ -7,12 +7,12 @@ Convert MySQL, PostgreSQL, SQLite `CREATE TABLE` DDL, Prisma `schema.prisma`, an
 
 100% local, zero-dependency pure JavaScript — zero cloud uploads, zero accounts.
 
-> **New Year 2027 Launch Offer (ends Jan 6, max 25 redemptions):** use code **`NEWYEAR27`** for **20% off -> `$19.92` flat** (tax included, regular `$24.90` one-time). **[All-Access Pro Bundle (All 6 Tools + MCP)](https://www.creem.io/product/prod_7CgK5zqZ88SZP57m7xjuJk)** · [Portable Suite on itch.io](https://lang-d.itch.io/agentpulse-portable-suite) · [LobeHub MCP](https://lobehub.com/mcp/lang-d-agentpulse-office-mcp) · [Creem Storefront](https://www.creem.io/stores/chat2office)
+> **New Year 2027 Price Drop (through Jan 6, no code needed):** All-Access Pro Bundle is now **`$14.90` one-time** (was `$24.90` · tax included · extra 20% off w/ `NEWYEAR27` -> **`$11.92`**). Singles from **`$4.90`**. **[All-Access Pro Bundle (All 6 Tools + MCP)](https://www.creem.io/product/prod_7CgK5zqZ88SZP57m7xjuJk)** · [Portable Suite on itch.io](https://lang-d.itch.io/agentpulse-portable-suite) · [LobeHub MCP](https://lobehub.com/mcp/lang-d-agentpulse-office-mcp) · [Creem Storefront](https://www.creem.io/stores/chat2office)
 
 - **Live Web App (Free Daily Tier)**: https://lang-d.github.io/schemasnap/
 - **中文数据库设计说明书入口**: https://lang-d.github.io/schemasnap/mysql-data-dictionary-zh.html
 - **Microsoft Edge Add-on (Live)**: https://microsoftedge.microsoft.com/addons/detail/lhghldagbiokkcllepdnbmpihjdghldf
-- **All-Access Pro Lifetime Bundle (`$24.90` one-time, unlocks all 6 tools)**: https://www.creem.io/product/prod_7CgK5zqZ88SZP57m7xjuJk
+- **All-Access Pro Lifetime Bundle (`$14.90` one-time, unlocks all 6 tools)**: https://www.creem.io/product/prod_7CgK5zqZ88SZP57m7xjuJk
 
 ## Companion Tools
 
