@@ -7,6 +7,8 @@ Convert MySQL, PostgreSQL, SQLite `CREATE TABLE` DDL, Prisma `schema.prisma`, an
 
 100% local, zero-dependency pure JavaScript — zero cloud uploads, zero accounts.
 
+> **New Year 2027 Launch Offer (ends Jan 6, max 25 redemptions):** use code **`NEWYEAR27`** for **20% off -> `$19.92` flat** (tax included, regular `$24.90` one-time). **[All-Access Pro Bundle (All 6 Tools + MCP)](https://www.creem.io/product/prod_7CgK5zqZ88SZP57m7xjuJk)** · [Portable Suite on itch.io](https://lang-d.itch.io/agentpulse-portable-suite) · [LobeHub MCP](https://lobehub.com/mcp/lang-d-agentpulse-office-mcp) · [Creem Storefront](https://www.creem.io/stores/chat2office)
+
 - **Live Web App (Free Daily Tier)**: https://lang-d.github.io/schemasnap/
 - **中文数据库设计说明书入口**: https://lang-d.github.io/schemasnap/mysql-data-dictionary-zh.html
 - **Microsoft Edge Add-on (Live)**: https://microsoftedge.microsoft.com/addons/detail/lhghldagbiokkcllepdnbmpihjdghldf
@@ -17,4 +19,4 @@ Convert MySQL, PostgreSQL, SQLite `CREATE TABLE` DDL, Prisma `schema.prisma`, an
 - [TypeSnap (JSON Schema / TypeScript / Zod)](https://lang-d.github.io/typesnap/)
 - [SpecSnap (OpenAPI / Swagger / Postman)](https://lang-d.github.io/specsnap/) · [Edge (Live)](https://microsoftedge.microsoft.com/addons/detail/jfaclaalhbdfppnmmooedmpfmlkheifh) · [VS Code (Live)](https://marketplace.visualstudio.com/items?itemName=agentpulsestudio.specsnap-api)
 - [SlideSnap (Markdown → .pptx)](https://slidesnap.doushahelp.win/) · [TableSnap (CSV/JSON → .xlsx)](https://tablesnap.doushahelp.win/) · [Chat2Office (Markdown/LaTeX → .docx)](https://chat2office.doushahelp.win/)
-- [Portable Offline Suite (Single-File HTML + CLI)](https://lang-d.github.io/agentpulse-suite/) · [Zero-Dep MCP Server](https://github.com/lang-d/agentpulse-office-mcp)
+- [Portable Offline Suite (Single-File HTML + CLI)](https://lang-d.github.io/agentpulse-suite/) · [itch.io](https://lang-d.itch.io/agentpulse-portable-suite) · [Zero-Dep MCP Server](https://github.com/lang-d/agentpulse-office-mcp) · [LobeHub MCP](https://lobehub.com/mcp/lang-d-agentpulse-office-mcp)
